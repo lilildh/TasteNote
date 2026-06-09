@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TasteNote | 探索美食珍宝</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#f0eded",
+                    "secondary-fixed": "#e2e2e2",
+                    "on-primary-fixed-variant": "#930016",
+                    "primary-fixed-dim": "#ffb3ae",
+                    "on-tertiary-container": "#f4fffa",
+                    "secondary": "#5d5f5f",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-container-highest": "#e4e2e1",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#db3239",
+                    "error-container": "#ffdad6",
+                    "primary": "#b71423",
+                    "secondary-container": "#dcdddd",
+                    "on-primary-fixed": "#410005",
+                    "inverse-surface": "#303030",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "on-surface-variant": "#5b403e",
+                    "tertiary": "#006857",
+                    "inverse-on-surface": "#f3f0ef",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#e4bebb",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#dcd9d9",
+                    "surface-bright": "#fcf9f8",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#00846f",
+                    "on-tertiary-fixed": "#00201a",
+                    "surface-container-high": "#eae7e7",
+                    "tertiary-fixed-dim": "#5fdbbf",
+                    "on-secondary-fixed-variant": "#454747",
+                    "on-background": "#1b1c1c",
+                    "tertiary-fixed": "#7ef7db",
+                    "inverse-primary": "#ffb3ae",
+                    "on-surface": "#1b1c1c",
+                    "background": "#fcf9f8",
+                    "on-primary-container": "#fffbff",
+                    "outline": "#8f6f6d",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#5f6161",
+                    "surface-tint": "#ba1725",
+                    "surface": "#fcf9f8",
+                    "primary-fixed": "#ffdad7",
+                    "on-tertiary-fixed-variant": "#005143",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e4e2e1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "24px",
+                    "margin-desktop": "24px",
+                    "stack-sm": "8px",
+                    "unit": "4px",
+                    "stack-md": "16px",
+                    "gutter": "12px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-lg": ["Be Vietnam Pro"],
+                    "headline-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .masonry-grid {
+            column-count: 2;
+            column-gap: 12px;
+        }
+        @media (min-width: 768px) {
+            .masonry-grid {
+                column-count: 3;
+                column-gap: 24px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 4;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background antialiased min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface-bright border-b border-outline-variant flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-sm max-w-[1200px] left-1/2 -translate-x-1/2">
+<div class="flex items-center gap-stack-md shrink-0">
+<span class="font-headline-lg text-headline-lg font-extrabold text-primary">TasteNote</span>
+</div>
+<div class="hidden md:flex items-center flex-1 max-w-md mx-stack-lg relative">
+<span class="material-symbols-outlined absolute left-3 text-secondary" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container rounded-xl border-none focus:ring-2 focus:ring-primary font-body-md" placeholder="搜索美食珍宝..." type="text" value="最佳拉面"/>
+</div>
+<nav class="flex items-center gap-stack-md">
+<div class="hidden md:flex gap-stack-md mr-stack-md">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-lg text-label-lg" href="#">探索</a>
+<a class="text-secondary font-medium hover:text-primary transition-colors font-label-lg text-label-lg" href="#">趋势</a>
+</div>
+<div class="flex items-center gap-stack-sm">
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-surface-container-low transition-colors text-secondary" data-icon="chat">chat</button>
+<button class="material-symbols-outlined p-2 rounded-full hover:bg-surface-container-low transition-colors text-secondary" data-icon="notifications">notifications</button>
+<button class="hidden md:block bg-primary text-on-primary px-stack-lg py-2 rounded-full font-label-lg text-label-lg font-bold hover:opacity-90 active:scale-95 transition-all">发布</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant ml-stack-sm">
+<img alt="用户个人资料" class="w-full h-full object-cover" data-alt="A professional and friendly portrait of a person with a warm smile, set against a clean, softly lit studio background that emphasizes a modern, approachable aesthetic. The lighting is bright and high-key, aligning with a light-mode UI. The individual is dressed in contemporary minimalist attire, suggesting a creative professional or food enthusiast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9v32rvWT_URG6KIQ5zIfU5a8rsztpgw1-civYoCyd2-jIduom-1C0Kv4zRN1mveWjR3mg31Q7jnVzkdiGxlohjJ-38v656wsQfoYn-ei9Zaa4tbanAWwWlGc0Bp9dU83BYwyoGuGEuHbLZBxhG9JWNENkBfxE9UwlJQM3eqnoJKduVVY1ZKYUyYL4FRSKkSo-xsr08EhwIRpPMda3-0owCRW1Tmttv3JhuEEqZ78hTZJndqxP4hRlZW80EEvhsD4i8EZgrdUL8mU"/>
+</div>
+</div>
+</nav>
+</header>
+<main class="flex-grow pt-[80px] w-full max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Filter Bar -->
+<section class="py-stack-md sticky top-[72px] bg-background/80 backdrop-blur-md z-40">
+<div class="flex items-center gap-stack-sm overflow-x-auto no-scrollbar pb-2">
+<button class="flex items-center gap-unit bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-lg text-label-lg hover:opacity-90 transition-all whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]" data-icon="tune">tune</span>
+                    筛选
+                </button>
+<div class="h-6 w-[1px] bg-outline-variant shrink-0 mx-unit"></div>
+<!-- Filter Pills -->
+<button class="bg-surface-container-highest text-on-surface px-4 py-2 rounded-full font-label-lg text-label-lg hover:bg-secondary-container transition-all whitespace-nowrap flex items-center gap-unit">
+                    标签: 拉面 <span class="material-symbols-outlined text-[16px]" data-icon="close">close</span>
+</button>
+<button class="bg-surface-container-highest text-on-surface px-4 py-2 rounded-full font-label-lg text-label-lg hover:bg-secondary-container transition-all whitespace-nowrap flex items-center gap-unit">
+                    城市: 东京 <span class="material-symbols-outlined text-[16px]" data-icon="close">close</span>
+</button>
+<button class="bg-surface-container text-on-surface-variant px-4 py-2 rounded-full font-label-lg text-label-lg hover:bg-surface-container-highest transition-all whitespace-nowrap">
+                    商圈
+                </button>
+<button class="bg-surface-container text-on-surface-variant px-4 py-2 rounded-full font-label-lg text-label-lg hover:bg-surface-container-highest transition-all whitespace-nowrap">
+                    店铺
+                </button>
+<button class="bg-surface-container text-on-surface-variant px-4 py-2 rounded-full font-label-lg text-label-lg hover:bg-surface-container-highest transition-all whitespace-nowrap">
+                    评分 4.5+
+                </button>
+<button class="bg-surface-container text-on-surface-variant px-4 py-2 rounded-full font-label-lg text-label-lg hover:bg-surface-container-highest transition-all whitespace-nowrap">
+                    价格: $$
+                </button>
+</div>
+</section>
+<!-- Search Results Count -->
+<div class="pb-stack-md">
+<h1 class="font-headline-md text-headline-md text-on-background">正在为您展示 <span class="text-primary italic">"Best Ramen"</span> 的 42 条结果</h1>
+</div>
+<!-- Waterfall Grid -->
+<div class="masonry-grid pb-stack-lg">
+<!-- Result Card 1 -->
+<article class="masonry-item group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 cursor-pointer active:scale-[0.98]">
+<div class="relative aspect-[3/4] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up, high-saturation photograph of a steaming bowl of Tonkotsu Ramen with perfectly sliced chashu pork, a soft-boiled marinated egg, and vibrant green onions. The lighting is soft and cinematic, highlighting the rich, creamy texture of the broth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXYNxZdBeAci_ps4BhPeJZMouvJBSEyzTat8jeMGKYDgiKm50U0EQExQqr17vVpXIT7r_KjoJPtg5mQqzBlhL8FH-aVHwZYQI48OYHLjFVEa8-q9O-HF809A7R-xxs37y6svacX7wG3TXH_GP5cwQwtSdxg2eO8h5Fxyt1Tn3SHBU-KZFy0C69DlnaaWbxYSSdKnlMyZhKp09Fd8W4YJViFIIUVX_grx6GItNQrCx5_EXe8wp79tWsYq_Uo3o0ZwWwOGKJhlKT6TI"/>
+<div class="absolute top-3 right-3 bg-black/20 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px]" data-icon="favorite" data-weight="fill" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<div class="p-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-on-background line-clamp-2 mb-unit">涩谷的隐藏宝藏：史上最浓郁的豚骨拉面</h2>
+<div class="flex items-center gap-unit mb-stack-sm">
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="location_on">location_on</span>
+<span class="text-label-sm font-label-sm text-secondary">涩谷, 东京</span>
+</div>
+<div class="flex items-center justify-between mt-stack-md border-t border-outline-variant/30 pt-stack-sm">
+<div class="flex items-center gap-stack-sm">
+<img alt="作者" class="w-6 h-6 rounded-full object-cover" data-alt="A warm and inviting portrait of a young food blogger with a cheerful expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUTjvkwxFmfG1AFapnMhYTzMa00KOfSiLVUuVvheRYZf4xahpCKowx-XGdLafhGvWlfiidInk0LgE7kmur2FouyULuCZH87F-lB7RKPmi7mfpL3KdtTxn4--7ZHV_rWF_rcXtVt7KbaMt7KKVIa6QW2S0brJOlf-hWd4_pD-LcKYvaJ2RnljKZCQF2VXV16YqN1A9fj16eUM7O4EGLc5YCwwgOw_es79qMxYIQXt_Dqg5ZRU4fwyChOR2Zqm5Pz8FptnBHyNzdmHQ"/>
+<span class="text-label-sm font-label-sm text-on-surface">Mika Eats</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">2.4k 赞</span>
+</div>
+</div>
+</article>
+<!-- Result Card 2 -->
+<article class="masonry-item group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 cursor-pointer active:scale-[0.98]">
+<div class="relative aspect-square overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An artistic top-down shot of a vibrant Miso Ramen bowl featuring corn, sprouts, and a perfectly seared slice of pork belly." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsc7ZZ2I3oMtp8I-XvgHAtCcBGCc6YTzHKIbp6xyF4-Gy1eBmgruec5AFgFLuhsdxqaglXySSbUMwmvKMhDTMe7KH-pwkLmtBnlNlIDfeIuuI5d_-YVRTWMr7ImLZKskdZE1VpTzC0rEWOfx8IwC2ZTNjngvrjfEHdKqlVUnxnnwG_cvoO47H_oJglkeTo7vl5rIWtLR8cbktEKxaqqCwjw_X8QH6S7Eg_kUQT1Cys6C6eIkj006VssP_4BLe8QaBDR3dk4eqRlAo"/>
+<div class="absolute top-3 right-3 bg-black/20 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px]" data-icon="favorite">favorite</span>
+</div>
+</div>
+<div class="p-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-on-background line-clamp-2 mb-unit">札幌风格味噌拉面：冬日必尝美味</h2>
+<div class="flex items-center gap-unit mb-stack-sm">
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="location_on">location_on</span>
+<span class="text-label-sm font-label-sm text-secondary">银座, 东京</span>
+</div>
+<div class="flex items-center justify-between mt-stack-md border-t border-outline-variant/30 pt-stack-sm">
+<div class="flex items-center gap-stack-sm">
+<img alt="作者" class="w-6 h-6 rounded-full object-cover" data-alt="A portrait of a male food critic with a discerning yet friendly look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUXbMeyGenuQFrirhqcfsBgDpREK5T-h055_K-Dj1l8iKeLmgd25cCmGw24hxkmm91lOpFxD44CpRrmFl7tCpU9xlQ6IHYDnaPD8vGwEiy6hzf-T6vm9PCK4ugIvc8EfCRUzE3TiZhKFDXEwkQBGCFYAa_KAQFWU6-5BCOWk_Gxy1rxGONY0UkF73erVXZmaAWaM1eNoJKWnLLSj899mSvzG2-8bPekiToUwmFtuQqwo2OTDX_776n2uRPi5LaL2Kc31gBxyK4BxQ"/>
+<span class="text-label-sm font-label-sm text-on-surface">Kenji_Tokyo</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">1.8k 赞</span>
+</div>
+</div>
+</article>
+<!-- Result Card 3 -->
+<article class="masonry-item group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 cursor-pointer active:scale-[0.98]">
+<div class="relative aspect-[4/5] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A vertical culinary photograph showing the delicate steam rising from a bowl of spicy Shoyu Ramen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzypf4lMDuALyXukw2TiH5A8msjZPeu0AcBiJFp5WLnh4A1LN361GczG8WZbLXBMbDwvTZT_YDgKPrHLop0Zaof6dOgF6WH3oQ9WdnbHwG3rlkkDqgdyz3NFcnHFc2RdiZvOvCfxLyom_lDDDYoQWEUrdLGklfOdzbAYxF3Gb2d44BAtTosCtSDRoJ1DEQujk5yGzv4_QtC7y3-d0kbUeVJDEzq2GmtFiXNcMQ2HxD-V93TqSnaBQOP_rE8YBo-iSCXap0-BOdXaU"/>
+<div class="absolute top-3 right-3 bg-black/20 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px]" data-icon="favorite">favorite</span>
+</div>
+</div>
+<div class="p-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-on-background line-clamp-2 mb-unit">深夜食堂之选：东京深夜拉面发现之旅</h2>
+<div class="flex items-center gap-unit mb-stack-sm">
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="location_on">location_on</span>
+<span class="text-label-sm font-label-sm text-secondary">新宿, 东京</span>
+</div>
+<div class="flex items-center justify-between mt-stack-md border-t border-outline-variant/30 pt-stack-sm">
+<div class="flex items-center gap-stack-sm">
+<img alt="作者" class="w-6 h-6 rounded-full object-cover" data-alt="A portrait of a vibrant woman with a modern hairstyle and a stylish, colorful outfit." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbusG9-GILB1M0OEOSgJZN5rMKePilpKgY14ThAJRNP7TZkVRLmHNa29A2QDq6fgptuo4uthXiw-5mtNTDZiWMSdM0mJzuFTbsPGY6VxSfqcp5atXlq86CLdxRGHlAFmX0Agsb0W3NQBsUBL_jZaMlu2rKjYzJlOWT7ukP-SbQoiBRSsxko5HF6bagwGdAs8ETnh5Of7jLoCTdnZE6_kjiKqUPGSxIsyeqH-DeS8aeK4t6_-qRy1kP4mkp9yKc8hpCRUZmyMuIKv8"/>
+<span class="text-label-sm font-label-sm text-on-surface">TravelTaster</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">3.1k 赞</span>
+</div>
+</div>
+</article>
+<!-- Result Card 4 -->
+<article class="masonry-item group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 cursor-pointer active:scale-[0.98]">
+<div class="relative aspect-[3/2] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A stunning, professionally lit wide shot of Tsukemen ramen service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsV7ADq5yPUEUXRNTPWPvGdRDiCSA-jnD0aMAq3HTJfmm0cOo6zjMURCAWn9XghiGtR3BlJwwlL826hA3hoAQDJLuXmpJ_SRyiC6yQVxRgXCdc8GymSK60rq-etk0L6eInNQIVWaGTCCfc5CteMo2PJWFAiuqSs7BnVWTTxpA6GZmSfcF7-ZXFeZUEt1sjODqvL6y45lXd0hyz6LERZ3nYrShA5OS3-tNFazHd3yVv2RGZF5FC2C1AOvZrOugVQdQSbh9DFfrGfUA"/>
+<div class="absolute top-3 right-3 bg-black/20 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px]" data-icon="favorite">favorite</span>
+</div>
+</div>
+<div class="p-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-on-background line-clamp-2 mb-unit">蘸面大师：沾面 101 入门指南</h2>
+<div class="flex items-center gap-unit mb-stack-sm">
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="location_on">location_on</span>
+<span class="text-label-sm font-label-sm text-secondary">池袋, 东京</span>
+</div>
+<div class="flex items-center justify-between mt-stack-md border-t border-outline-variant/30 pt-stack-sm">
+<div class="flex items-center gap-stack-sm">
+<img alt="作者" class="w-6 h-6 rounded-full object-cover" data-alt="A portrait of a male chef in a clean, modern white uniform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG0Qr77K2dr1gE4Rp7dt775LYCyQLyKJ6bIrCEADVxC7MhqLyEI6Ui6AAOqWET0LdUY-KyQQAR-4Bza2-RwWAT91O4beRz2ttlonrR9UOLrK5pXFaq9HB3qhBM5sLfUdGStzK2yYXjkUe1UAMFhA60m-pIaw1NC6q_QBQNVdMAPg1FA7imt_F6Ho5me4xshcZUUIIjCdDNGXdFmSA8T4eRIr4lyEKBRu5la8U4rLe-TZvC5HJvGY2vuKS-oF8YkoQDKOrQOLCwQvY"/>
+<span class="text-label-sm font-label-sm text-on-surface">佐藤大厨</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">942 赞</span>
+</div>
+</div>
+</article>
+<!-- Result Card 5 -->
+<article class="masonry-item group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 cursor-pointer active:scale-[0.98]">
+<div class="relative aspect-[3/4] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A detailed macro shot of spicy TanTan ramen with a generous amount of ground pork and chili oil." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3O0Cqj2VAZNoPEcVQI1Fyh1CNutDDa6xAFAcv89VTbaRgKSlbI5IclBvsiRo_cGUcZTYnR1kZylQqL0oLwJ4R1sSPF46Xhv0Gmaj79_FQTbreKB2YBPb_gwlJPDNe4Sue3wNxgyaKpk_xGoLSQhl5Z5YTjWFuIWmj-j8QGa38Julhm-7Lar--mflr76JT1ITUWdbrb31gxX0qcvRJ8bR03bPVhYMjh9pxXtEOT0oKXJWqWKHKlU_7DsHCgp6DzAk4_Db0UA3jxrQ"/>
+<div class="absolute top-3 right-3 bg-black/20 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px]" data-icon="favorite">favorite</span>
+</div>
+</div>
+<div class="p-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-on-background line-clamp-2 mb-unit">香辣担担面：重口味爱好者的狂欢</h2>
+<div class="flex items-center gap-unit mb-stack-sm">
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="location_on">location_on</span>
+<span class="text-label-sm font-label-sm text-secondary">六本木, 东京</span>
+</div>
+<div class="flex items-center justify-between mt-stack-md border-t border-outline-variant/30 pt-stack-sm">
+<div class="flex items-center gap-stack-sm">
+<img alt="作者" class="w-6 h-6 rounded-full object-cover" data-alt="A portrait of a stylish woman with a minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoEoOEOCo71dzwM6ypshYSM-S7Q7h6bc8DnKsAJhWAPiSc3srINorFxEjmtQqR_CxKjUPMk5IQCbai-WThvNiLu4LGb_aylWV3mqqjEKTgI3vFXxjD9prY6Q1nZf262UnlX-IjzFAxd7GMA5RWdFAWLKgDFtWEocL_GCw3qH0mMxeu_TIgJwaQHTBxto4OzooXvCO0Bf47ZPwGaszjcIJ7OYcSOTkndFLveyTwSi2ztlA2wv4z88Ta-zAVlUgoJSdm4fmon-svmpE"/>
+<span class="text-label-sm font-label-sm text-on-surface">SpiceQueen</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">1.2k 赞</span>
+</div>
+</div>
+</article>
+<!-- Result Card 6 -->
+<article class="masonry-item group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 cursor-pointer active:scale-[0.98]">
+<div class="relative aspect-square overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A top-down aesthetic shot of a vegan ramen bowl featuring charred tofu, mushrooms, and a colorful array of seasonal vegetables." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuBhp_t32CvXgRqAIK3p1VJOt_tlPxm8NqE-vqC7dBvhmybKP9LbasSYNIWOx__Dehn6AXYQXMMm6kesJKoHP8p0liQcrv8jZ63SkGHKmyD_pPpVw1ACm0g7DhYY-6JDc0NEt7zXstAUgfwvgN_cWU-capkEIuMeC2d3lonlu05PenXsvac48O_2Yj1XXAPjIVXiSAGm7L9W4S-rAQVzVo3ZuNuQUBFFzCJ4-whNfQ09OJouzCAMq7uKJEaKadXz-Roesx2q3ut3Q"/>
+<div class="absolute top-3 right-3 bg-black/20 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px]" data-icon="favorite">favorite</span>
+</div>
+</div>
+<div class="p-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-on-background line-clamp-2 mb-unit">东京最佳素食拉面：肉食者也会爱上的美味</h2>
+<div class="flex items-center gap-unit mb-stack-sm">
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="location_on">location_on</span>
+<span class="text-label-sm font-label-sm text-secondary">目黑, 东京</span>
+</div>
+<div class="flex items-center justify-between mt-stack-md border-t border-outline-variant/30 pt-stack-sm">
+<div class="flex items-center gap-stack-sm">
+<img alt="作者" class="w-6 h-6 rounded-full object-cover" data-alt="A portrait of a cheerful person with a radiant smile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJGDV1IAuzHlQvV7IiXw0gAr_G6wuygQRRtjyhDWBl5wvmoLEcF-Bm1vgX1-xSN9S_SuxA60Anj6tNpsQNRg36wJN3-YJuq51ntHT4T6jVDIgI9E-2WbO2smK54JeBMERL6h2kZ73W60RgAeGLlXNCFTWgywVp024Tc2aw_Wy6TSGY5AFiuK5IeXWMfzTQGR7sXcvh-9ZNsXuA03r75114NEy6WNuaE8oI9s5t5MzTFcJvCsBmZoLPZUcesFoeXBX1NgHsyyOrwn0"/>
+<span class="text-label-sm font-label-sm text-on-surface">PlantPower</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">876 赞</span>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-stack-md bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex flex-col items-center md:items-start gap-unit">
+<span class="font-headline-sm text-headline-sm font-bold text-secondary">TasteNote</span>
+<span class="font-label-sm text-label-sm text-secondary">© 2024 TasteNote. 保留所有权利。</span>
+</div>
+<div class="flex gap-stack-lg">
+<a class="text-secondary font-label-sm text-label-sm hover:text-primary hover:underline transition-all" href="#">关于我们</a>
+<a class="text-secondary font-label-sm text-label-sm hover:text-primary hover:underline transition-all" href="#">隐私政策</a>
+<a class="text-secondary font-label-sm text-label-sm hover:text-primary hover:underline transition-all" href="#">使用条款</a>
+<a class="text-secondary font-label-sm text-label-sm hover:text-primary hover:underline transition-all" href="#">帮助支持</a>
+</div>
+</footer>
+<!-- Mobile Bottom Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-bright/90 backdrop-blur-lg border-t border-outline-variant flex justify-around items-center py-stack-sm z-50">
+<button class="flex flex-col items-center gap-unit group">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors" data-icon="explore">explore</span>
+<span class="text-label-sm font-label-sm text-secondary group-hover:text-primary">探索</span>
+</button>
+<button class="flex flex-col items-center gap-unit group">
+<span class="material-symbols-outlined text-primary" data-icon="search" data-weight="fill" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="text-label-sm font-label-sm text-primary font-bold">搜索</span>
+</button>
+<button class="bg-primary text-on-primary w-12 h-12 rounded-full flex items-center justify-center -mt-6 shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<button class="flex flex-col items-center gap-unit group">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors" data-icon="local_fire_department">local_fire_department</span>
+<span class="text-label-sm font-label-sm text-secondary group-hover:text-primary">趋势</span>
+</button>
+<button class="flex flex-col items-center gap-unit group">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm text-secondary group-hover:text-primary">个人中心</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for filter chips
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent.includes('close')) return; // handled by parent/specific logic
+                this.classList.toggle('bg-primary');
+                this.classList.toggle('text-on-primary');
+            });
+        });
+
+        // Hover effect for cards
+        document.querySelectorAll('.masonry-item').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+    </script>
+</body></html>

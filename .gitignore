@@ -1,0 +1,9 @@
+server/target/
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+uploads/
+.env
+.DS_Store
+*.log
+.idea/

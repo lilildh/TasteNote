@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:tastenote;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  flyway:
+    enabled: true
+  rabbitmq:
+    listener:
+      simple:
+        auto-startup: false
+  main:
+    allow-bean-definition-overriding: true
+
+tastenote:
+  cache:
+    mode: memory
+  events:
+    mode: local
+  jwt:
+    secret: test-secret-that-is-long-enough-for-hmac-signing
+    ttl-seconds: 3600
+  storage:
+    mode: local
+    public-base-url: http://localhost:8080/uploads
+    local-dir: ${java.io.tmpdir}/tastenote-test-uploads
