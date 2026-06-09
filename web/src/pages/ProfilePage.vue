@@ -35,7 +35,8 @@ const loadingRelations = ref(false)
 const profileForm = reactive({
   nickname: '',
   bio: '',
-  avatarUrl: ''
+  avatarUrl: '',
+  avatarObjectKey: ''
 })
 const isOwnProfile = computed(() => Boolean(profile.value && auth.user && auth.user.id === profile.value.id))
 const emptyState = computed(() => {
@@ -86,6 +87,7 @@ function openProfileEditor() {
   profileForm.nickname = profile.value.nickname
   profileForm.bio = profile.value.bio ?? ''
   profileForm.avatarUrl = profile.value.avatarUrl ?? ''
+  profileForm.avatarObjectKey = profile.value.avatarObjectKey ?? ''
   editProfileOpen.value = true
 }
 
@@ -95,8 +97,9 @@ async function uploadAvatar(event: Event) {
   if (!file) return
   uploadingAvatar.value = true
   try {
-    const stored = await uploadImage(file)
+    const stored = await uploadImage(file, 'avatar')
     profileForm.avatarUrl = stored.url
+    profileForm.avatarObjectKey = stored.objectKey
     ElMessage.success('头像已上传，请保存资料')
   } catch (error) {
     ElMessage.error((error as Error).message)
@@ -117,7 +120,8 @@ async function saveProfile() {
     const payload: UpdateProfilePayload = {
       nickname,
       bio: profileForm.bio.trim() || null,
-      avatarUrl: profileForm.avatarUrl.trim() || null
+      avatarUrl: profileForm.avatarUrl.trim() || null,
+      avatarObjectKey: profileForm.avatarObjectKey.trim() || null
     }
     const updated = await updateProfile(payload)
     if (profile.value && updated.id === profile.value.id) {
@@ -253,7 +257,7 @@ watch(activeTab, loadNotesForActiveTab)
         </label>
         <label class="field-block">
           <span>头像 URL</span>
-          <input v-model="profileForm.avatarUrl" maxlength="255" placeholder="https://..." />
+          <input v-model="profileForm.avatarUrl" maxlength="500" placeholder="上传头像后自动生成" readonly />
         </label>
         <div class="avatar-upload-row">
           <div class="avatar-preview">

@@ -31,7 +31,7 @@ class MinioStorageServiceTest {
         when(client.bucketExists(any(BucketExistsArgs.class))).thenReturn(true);
         MockMultipartFile file = new MockMultipartFile("file", "dish.png", "image/png", "image".getBytes());
 
-        StoredObject storedObject = service.store(file);
+        StoredObject storedObject = service.store(file, UploadUsage.NOTE);
 
         ArgumentCaptor<SetBucketPolicyArgs> policyArgs = ArgumentCaptor.forClass(SetBucketPolicyArgs.class);
         InOrder calls = inOrder(client);
@@ -44,5 +44,6 @@ class MinioStorageServiceTest {
                 .contains("s3:GetObject")
                 .contains("arn:aws:s3:::tastenote/*");
         assertThat(storedObject.url()).startsWith("http://localhost:9000/tastenote/");
+        assertThat(storedObject.objectKey()).startsWith("notes/");
     }
 }

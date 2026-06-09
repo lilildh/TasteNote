@@ -14,6 +14,7 @@ public class UserEntity {
     private String passwordHash;
     private String nickname;
     private String avatarUrl;
+    private String avatarObjectKey;
     private String bio;
     private String status;
     private LocalDateTime createdAt;
@@ -57,6 +58,14 @@ public class UserEntity {
 
     public void setAvatarUrl(String avatarUrl) {
         this.avatarUrl = avatarUrl;
+    }
+
+    public String getAvatarObjectKey() {
+        return avatarObjectKey;
+    }
+
+    public void setAvatarObjectKey(String avatarObjectKey) {
+        this.avatarObjectKey = avatarObjectKey;
     }
 
     public String getBio() {

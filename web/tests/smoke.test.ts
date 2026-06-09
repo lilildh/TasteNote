@@ -108,7 +108,17 @@ describe('TasteNote frontend smoke checks', () => {
     expect(profileSource).toContain('uploadAvatar')
     expect(profileSource).toContain('type="file"')
     expect(profileSource).toContain('accept="image/*"')
+    expect(profileSource).toContain("uploadImage(file, 'avatar')")
     expect(profileSource).toContain('profileForm.avatarUrl = stored.url')
+    expect(profileSource).toContain('profileForm.avatarObjectKey = stored.objectKey')
+    expect(profileSource).toContain('avatarObjectKey: profileForm.avatarObjectKey')
+  })
+
+  it('sends explicit upload usage for notes and avatars', () => {
+    expect(apiSource).toContain("usage: 'avatar' | 'note'")
+    expect(apiSource).toContain("form.append('usage', usage)")
+    expect(publishSource).toContain("uploadImage(file, 'note')")
+    expect(profileSource).toContain("uploadImage(file, 'avatar')")
   })
 
   it('shows profile names without a hard-coded role suffix', () => {

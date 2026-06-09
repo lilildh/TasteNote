@@ -17,7 +17,8 @@ public class UploadController {
     }
 
     @PostMapping("/images")
-    public ApiResponse<StoredObject> upload(@RequestParam("file") MultipartFile file) {
-        return ApiResponse.ok(storageService.store(file));
+    public ApiResponse<StoredObject> upload(@RequestParam("file") MultipartFile file,
+                                            @RequestParam("usage") String usage) {
+        return ApiResponse.ok(storageService.store(file, UploadUsage.fromRequest(usage)));
     }
 }

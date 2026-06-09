@@ -41,6 +41,7 @@ export interface UpdateProfilePayload {
   nickname: string
   bio?: string | null
   avatarUrl?: string | null
+  avatarObjectKey?: string | null
 }
 
 export function register(username: string, password: string, nickname: string) {
@@ -59,9 +60,10 @@ export function updateProfile(payload: UpdateProfilePayload) {
   return unwrap<UserSummary>(apiClient.patch('/api/users/me', payload))
 }
 
-export function uploadImage(file: File) {
+export function uploadImage(file: File, usage: 'avatar' | 'note') {
   const form = new FormData()
   form.append('file', file)
+  form.append('usage', usage)
   return unwrap<StoredObject>(apiClient.post('/api/uploads/images', form))
 }
 

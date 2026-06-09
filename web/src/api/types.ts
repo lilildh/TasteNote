@@ -16,6 +16,7 @@ export interface UserSummary {
   username: string
   nickname: string
   avatarUrl?: string | null
+  avatarObjectKey?: string | null
   bio?: string | null
 }
 

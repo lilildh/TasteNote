@@ -88,6 +88,35 @@ class TasteNoteIntegrationTest {
     }
 
     @Test
+    void imageUploadRequiresExplicitUsage() throws Exception {
+        AuthSession user = register("upload_usage_required", "上传校验用户");
+        MockMultipartFile file = new MockMultipartFile("file", "shop.png", "image/png", "image".getBytes());
+
+        mockMvc.perform(multipart("/api/uploads/images").file(file).header("Authorization", bearer(user.token())))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("usage")));
+
+        mockMvc.perform(multipart("/api/uploads/images").file(file)
+                        .param("usage", "banner")
+                        .header("Authorization", bearer(user.token())))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("avatar 或 note")));
+    }
+
+    @Test
+    void imageUploadUsesUsageSpecificObjectPrefixes() throws Exception {
+        AuthSession user = register("upload_usage_prefix", "上传路径用户");
+        MockMultipartFile file = new MockMultipartFile("file", "shop.png", "image/png", "image".getBytes());
+
+        mockMvc.perform(multipart("/api/uploads/images").file(file)
+                        .param("usage", "note")
+                        .header("Authorization", bearer(user.token())))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.objectKey").value(org.hamcrest.Matchers.startsWith("notes/")))
+                .andExpect(jsonPath("$.data.url").value(org.hamcrest.Matchers.containsString("/notes/")));
+    }
+
+    @Test
     void fullProductLoopSupportsContentInteractionsAndNotifications() throws Exception {
         AuthSession author = register("author_a", "作者A");
         AuthSession reader = register("reader_b", "读者B");
@@ -180,24 +209,28 @@ class TasteNoteIntegrationTest {
                         .content(json(Map.of(
                                 "nickname", "新的厨师名",
                                 "bio", "今天开始认真记录每一顿饭。",
-                                "avatarUrl", "https://cdn.example.com/avatar.png"
+                                "avatarUrl", "http://localhost:9000/tastenote/avatars/2026-06-09/avatar.png",
+                                "avatarObjectKey", "avatars/2026-06-09/avatar.png"
                         ))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.id").value(user.userId()))
                 .andExpect(jsonPath("$.data.nickname").value("新的厨师名"))
                 .andExpect(jsonPath("$.data.bio").value("今天开始认真记录每一顿饭。"))
-                .andExpect(jsonPath("$.data.avatarUrl").value("https://cdn.example.com/avatar.png"));
+                .andExpect(jsonPath("$.data.avatarUrl").value("http://localhost:9000/tastenote/avatars/2026-06-09/avatar.png"))
+                .andExpect(jsonPath("$.data.avatarObjectKey").value("avatars/2026-06-09/avatar.png"));
 
         mockMvc.perform(get("/api/users/" + user.userId()).header("Authorization", bearer(user.token())))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.nickname").value("新的厨师名"))
                 .andExpect(jsonPath("$.data.bio").value("今天开始认真记录每一顿饭。"))
-                .andExpect(jsonPath("$.data.avatarUrl").value("https://cdn.example.com/avatar.png"));
+                .andExpect(jsonPath("$.data.avatarUrl").value("http://localhost:9000/tastenote/avatars/2026-06-09/avatar.png"))
+                .andExpect(jsonPath("$.data.avatarObjectKey").value("avatars/2026-06-09/avatar.png"));
 
         mockMvc.perform(get("/api/auth/me").header("Authorization", bearer(user.token())))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.nickname").value("新的厨师名"))
-                .andExpect(jsonPath("$.data.bio").value("今天开始认真记录每一顿饭。"));
+                .andExpect(jsonPath("$.data.bio").value("今天开始认真记录每一顿饭。"))
+                .andExpect(jsonPath("$.data.avatarObjectKey").value("avatars/2026-06-09/avatar.png"));
     }
 
     @Test
@@ -230,7 +263,9 @@ class TasteNoteIntegrationTest {
 
     private JsonNode uploadImage(String token) throws Exception {
         MockMultipartFile file = new MockMultipartFile("file", "shop.png", "image/png", "image".getBytes());
-        MvcResult result = mockMvc.perform(multipart("/api/uploads/images").file(file).header("Authorization", bearer(token)))
+        MvcResult result = mockMvc.perform(multipart("/api/uploads/images").file(file)
+                        .param("usage", "note")
+                        .header("Authorization", bearer(token)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.objectKey").isNotEmpty())
                 .andReturn();

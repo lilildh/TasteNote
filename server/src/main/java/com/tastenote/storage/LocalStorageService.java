@@ -26,10 +26,10 @@ public class LocalStorageService implements StorageService {
     }
 
     @Override
-    public StoredObject store(MultipartFile file) {
+    public StoredObject store(MultipartFile file, UploadUsage usage) {
         validate(file);
         try {
-            String objectKey = LocalDate.now() + "/" + UUID.randomUUID() + extension(file.getOriginalFilename());
+            String objectKey = usage.prefix() + "/" + LocalDate.now() + "/" + UUID.randomUUID() + extension(file.getOriginalFilename());
             Path target = Path.of(properties.localDir()).resolve(objectKey);
             Files.createDirectories(target.getParent());
             file.transferTo(target);

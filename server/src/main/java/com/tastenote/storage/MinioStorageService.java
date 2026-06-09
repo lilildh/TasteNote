@@ -35,7 +35,7 @@ public class MinioStorageService implements StorageService {
     }
 
     @Override
-    public StoredObject store(MultipartFile file) {
+    public StoredObject store(MultipartFile file, UploadUsage usage) {
         validate(file);
         try {
             String bucket = properties.minio().bucket();
@@ -43,7 +43,7 @@ public class MinioStorageService implements StorageService {
                 client.makeBucket(MakeBucketArgs.builder().bucket(bucket).build());
             }
             ensurePublicRead(bucket);
-            String objectKey = LocalDate.now() + "/" + UUID.randomUUID() + extension(file.getOriginalFilename());
+            String objectKey = usage.prefix() + "/" + LocalDate.now() + "/" + UUID.randomUUID() + extension(file.getOriginalFilename());
             client.putObject(PutObjectArgs.builder()
                     .bucket(bucket)
                     .object(objectKey)

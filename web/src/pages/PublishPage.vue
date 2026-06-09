@@ -32,7 +32,7 @@ async function handleFile(event: Event) {
   uploading.value = true
   try {
     for (const file of files.slice(0, 9 - images.value.length)) {
-      images.value.push(await uploadImage(file))
+      images.value.push(await uploadImage(file, 'note'))
     }
   } catch (error) {
     ElMessage.error((error as Error).message)

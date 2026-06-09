@@ -5,6 +5,7 @@ public record UserProfileResponse(
         String username,
         String nickname,
         String avatarUrl,
+        String avatarObjectKey,
         String bio,
         long noteCount,
         long followerCount,

@@ -81,7 +81,7 @@ public class UserService {
                 .eq(FollowEntity::getFolloweeId, userId)
                 .eq(FollowEntity::getActive, true)) > 0;
         return new UserProfileResponse(user.getId(), user.getUsername(), user.getNickname(), user.getAvatarUrl(),
-                user.getBio(), noteCount, followerCount, followingCount, followedByMe);
+                user.getAvatarObjectKey(), user.getBio(), noteCount, followerCount, followingCount, followedByMe);
     }
 
     @Transactional
@@ -89,7 +89,9 @@ public class UserService {
         UserEntity user = requireUser(userId);
         user.setNickname(request.nickname().trim());
         user.setBio(blankToNull(request.bio()));
-        user.setAvatarUrl(blankToNull(request.avatarUrl()));
+        String avatarUrl = blankToNull(request.avatarUrl());
+        user.setAvatarUrl(avatarUrl);
+        user.setAvatarObjectKey(avatarUrl == null ? null : normalizeAvatarObjectKey(request.avatarObjectKey()));
         user.setUpdatedAt(LocalDateTime.now());
         userMapper.updateById(user);
         return UserSummary.from(user);
@@ -108,5 +110,13 @@ public class UserService {
             return null;
         }
         return value.trim();
+    }
+
+    private String normalizeAvatarObjectKey(String value) {
+        String objectKey = blankToNull(value);
+        if (objectKey != null && !objectKey.startsWith("avatars/")) {
+            throw BusinessException.badRequest("头像 objectKey 必须使用 avatars/ 前缀");
+        }
+        return objectKey;
     }
 }

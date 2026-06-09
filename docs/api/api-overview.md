@@ -14,11 +14,12 @@
 
 - `POST /api/auth/register`：注册并返回 JWT。
 - `POST /api/auth/login`：登录并返回 JWT。
-- `GET /api/auth/me`：读取当前用户。
+- `GET /api/auth/me`：读取当前用户，头像展示优先返回完整 `avatarUrl`，同时返回 `avatarObjectKey`。
+- `PATCH /api/users/me`：更新当前用户资料；头像应使用上传接口返回的 `avatarUrl` 和 `avatarObjectKey` 一起保存。
 
 ## Notes
 
-- `POST /api/uploads/images`：上传图片到 MinIO 或 test/local 存储。
+- `POST /api/uploads/images?usage=note|avatar`：上传笔记图或头像到 MinIO；`usage` 必填，决定对象前缀 `notes/` 或 `avatars/`，返回完整 URL 与 object key。
 - `POST /api/notes`：发布多图笔记，包含店铺、标签和图片顺序。
 - `GET /api/notes`：按关键词、标签、城市、商圈、店铺、作者筛选。
 - `GET /api/notes/{id}`：笔记详情，包含图片、标签、店铺和当前用户互动状态。
